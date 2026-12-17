@@ -6,6 +6,8 @@ Kurtaš (or kurtash) is an ancient Near Eastern term from the Achaemenid (Ancien
 
 ## Docs
 
+[Browse the Kurtash documentation site](https://mosioc.github.io/kurtash/).
+
 - [AI Engineering](./docs/ai-engineering/README.md)
 - [Grokking Deep Reinforcement Learning (EN)](./docs/deep-reinforcement-learning/en/0.md)
 - [Grokking Deep Reinforcement Learning (FA)](./docs/deep-reinforcement-learning/fa/0.md)
@@ -84,3 +86,24 @@ Claude code, Gemini CLI, Qwen Code, Mistral Vibe, etc.
 - github pages
 - cloudflare pages & workers
 - google apps scripts
+
+## Preview the documentation site
+
+Install the Pages dependencies in a Python 3.13 environment and start MkDocs.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-pages.txt
+python -m mkdocs serve
+```
+
+Open <http://127.0.0.1:8000/>. To check a production build locally, run
+`python -m mkdocs build --strict`. GitHub Actions uses the same command and
+publishes `_site/` to GitHub Pages from `main`.
+
+Markdown files live under `docs/`. To add a translated chapter, place the
+English and Persian files under `docs/deep-reinforcement-learning/en/` and
+`docs/deep-reinforcement-learning/fa/` with the same filename. The site links
+matching chapters automatically. Notebook pages show their saved output and link
+back to the Jupyter source.

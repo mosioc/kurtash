@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.file.src_uri.endswith(".md") %}
+    <script src="{{ 'javascripts/mathjax.js' | url }}"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+  {% endif %}
+  {% if page and page.meta.translation %}
+    <link rel="alternate" hreflang="{{ page.meta.translation.language }}" href="{{ page.meta.translation.url | url }}">
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if page and page.meta.translation %}
+    {% set alternate = page.meta.translation %}
+    {% set persian = page.meta.reading_language == "fa" %}
+    <nav class="reading-nav" aria-label="{{ 'پیمایش فصل‌ها' if persian else 'Chapter navigation' }}">
+      <a href="{{ alternate.url | url }}" lang="{{ alternate.language }}" hreflang="{{ alternate.language }}" dir="{{ alternate.direction }}">{{ alternate.name }}</a>
+      {% if page.meta.chapter_outline and page.meta.chapter_outline != page.url %}
+        <a href="{{ page.meta.chapter_outline | url }}">{{ 'فهرست فصل‌ها' if persian else 'Chapter outline' }}</a>
+      {% endif %}
+      {% if page.meta.previous_chapter %}
+        <a href="{{ page.meta.previous_chapter | url }}" rel="prev">{{ 'فصل قبل' if persian else 'Previous chapter' }}</a>
+      {% endif %}
+      {% if page.meta.next_chapter %}
+        <a href="{{ page.meta.next_chapter | url }}" rel="next">{{ 'فصل بعد' if persian else 'Next chapter' }}</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+  {% if page and page.meta.chapter_links %}
+    <nav class="reading-nav" aria-label="فهرست فصل‌ها">
+      {% for number, chapter_url in page.meta.chapter_links %}
+        <a href="{{ chapter_url | url }}">فصل {{ number }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+  {% if page and page.file.src_uri.endswith(".ipynb") %}
+    <nav class="reading-nav" aria-label="Notebook navigation">
+      <a href="{{ 'deep-reinforcement-learning/notebooks/' | url }}">Notebook catalog</a>
+      <a href="{{ config.repo_url }}/blob/main/docs/{{ page.file.src_uri }}">Notebook source</a>
+    </nav>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

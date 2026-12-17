@@ -1,0 +1,40 @@
+.reading-nav {
+  border-block-end: 1px solid var(--bs-border-color);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-block-end: 1.4rem;
+  padding-block: 0.35rem 0.75rem;
+}
+
+[dir="rtl"] [role="main"],
+[dir="rtl"] .bs-sidebar {
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+  line-height: 1.85;
+  text-align: start;
+}
+
+[dir="rtl"] pre,
+[dir="rtl"] code,
+[dir="rtl"] .arithmatex,
+[dir="rtl"] mjx-container {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] pre {
+  text-align: left;
+}
+
+.arithmatex {
+  max-inline-size: 100%;
+}
+
+div.arithmatex {
+  overflow-x: auto;
+}
+
+[role="main"] img {
+  max-inline-size: 100%;
+  block-size: auto;
+}

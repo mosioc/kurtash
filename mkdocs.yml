@@ -1,0 +1,62 @@
+site_name: Kurtash
+site_url: https://mosioc.github.io/kurtash/
+repo_url: https://github.com/mosioc/kurtash
+repo_name: mosioc/kurtash
+edit_uri: edit/main/docs/
+site_dir: _site
+
+theme:
+  name: mkdocs
+  custom_dir: site/overrides
+  color_mode: auto
+
+nav:
+  - Home: index.md
+  - Deep Reinforcement Learning:
+      - English: deep-reinforcement-learning/en/0.md
+      - فارسی: deep-reinforcement-learning/fa/0.md
+      - Notebooks: deep-reinforcement-learning/notebooks/README.md
+  - Library:
+      - AI Engineering: ai-engineering/README.md
+      - CLI Agent Coding: cli-agent-code/README.md
+      - Graph Engineering: graph-engineering/README.md
+      - Harness Engineering: harness-engineering/README.md
+      - Loop Engineering: loop-engineering/README.md
+      - LLM Context Management: llm-context-management/README.md
+      - Prompt Engineering: prompt-engineering/README.md
+      - Model Provider APIs: model-provider-apis/README.md
+      - Hermes: hermes/README.md
+      - OpenClaw: openclaw/README.md
+      - 9router: 9router/README.md
+      - RTK: rtk/README.md
+      - Caveman: caveman/README.md
+      - Attention Is All You Need: papers/attention-is-all-you-need/README.md
+
+not_in_nav: |
+  /deep-reinforcement-learning/en/*.md
+  /deep-reinforcement-learning/fa/*.md
+  /deep-reinforcement-learning/notebooks/**/*.ipynb
+
+plugins:
+  - search
+  - mkdocs-jupyter:
+      include: ["*.ipynb"]
+      execute: false
+      cache: false
+      custom_mathjax_url: "https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS_CHTML-full,Safe"
+
+hooks:
+  - site/reading.py
+
+markdown_extensions:
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_css:
+  - stylesheets/reading.css
