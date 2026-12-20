@@ -1,4 +1,4 @@
-"""Add reading controls and normalize the notes' existing TeX notation."""
+"""Add reading controls, notebook media handling, and search support."""
 
 import base64
 import hashlib
@@ -15,15 +15,6 @@ LANGUAGES = {
     "fa": ("فارسی", "rtl"),
 }
 
-# Match code before TeX so backslashes in code examples stay literal.
-MARKUP = re.compile(
-    r"(?P<fence>^[ \t]*(?P<fence_token>`{3,}|~{3,})[^\n]*\n"
-    r".*?^[ \t]*(?P=fence_token)[`~]*[ \t]*$)"
-    r"|(?P<code>(?P<ticks>`+).*?(?P=ticks))"
-    r"|(?P<tex>\\{1,2}\([^\n]*?\\{1,2}\)|\\{1,2}\[.*?\\{1,2}\])",
-    re.MULTILINE | re.DOTALL,
-)
-
 # Large saved images, especially animated GIFs, can make a notebook tens of megabytes.
 SAVED_IMAGE = re.compile(
     r"(?P<prefix><img\b[^>]*?\ssrc=)(?P<quote>[\"'])"
@@ -31,14 +22,6 @@ SAVED_IMAGE = re.compile(
     r"(?P<data>[A-Za-z0-9+/=\r\n]{65536,})(?P=quote)",
     re.IGNORECASE,
 )
-
-
-def normalize_math(match):
-    """Unescape TeX from sources that doubled both delimiters and commands."""
-    tex = match["tex"]
-    if tex is not None and tex.startswith(r"\\"):
-        return tex.replace(r"\\", "\\")
-    return match[0]
 
 
 def on_page_markdown(markdown, *, page, config, files):
@@ -83,8 +66,6 @@ def on_page_markdown(markdown, *, page, config, files):
         outline = files.get_file_from_path(str(path.with_name("0.md")))
         if outline is not None:
             page.meta["chapter_outline"] = outline.url
-
-    return MARKUP.sub(normalize_math, markdown)
 
 
 def on_post_page(output, *, page, config):
