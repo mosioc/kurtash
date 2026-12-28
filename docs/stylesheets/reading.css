@@ -1,3 +1,11 @@
+/* Vazirmatn v33.003, SIL OFL 1.1. See ../fonts/vazirmatn/OFL.txt. */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/vazirmatn/Vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 .reading-nav {
   border-block-end: 1px solid var(--bs-border-color);
   display: flex;
@@ -9,7 +17,7 @@
 
 [dir="rtl"] [role="main"],
 [dir="rtl"] .bs-sidebar {
-  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", Arial, sans-serif;
   line-height: 1.85;
   text-align: start;
 }
