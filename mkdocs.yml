@@ -12,6 +12,25 @@ theme:
 
 nav:
   - Home: index.md
+  - Machine Learning:
+      - Contents: machine-learning/en/0.md
+      - "1. Introduction to Machine Learning": machine-learning/en/1.md
+      - "2. Learning Theory": machine-learning/en/2.md
+      - "3. Linear Regression": machine-learning/en/3.md
+      - "4. Linear Classifiers": machine-learning/en/4.md
+      - "5. Dimensionality Reduction by Feature Selection": machine-learning/en/5.md
+      - "6. Feature Extraction and Dimensionality Reduction": machine-learning/en/6.md
+      - "7. Decision Trees": machine-learning/en/7.md
+      - "8. Probabilistic Learning": machine-learning/en/8.md
+      - "9. Maximum Likelihood, MAP and Bayesian Inference": machine-learning/en/9.md
+      - "10. Gaussian Mixture Models and EM": machine-learning/en/10.md
+      - "11. Clustering": machine-learning/en/11.md
+      - "12. Ensemble Learning": machine-learning/en/12.md
+      - "13. Instance-Based Learning": machine-learning/en/13.md
+      - "14. Reinforcement Learning": machine-learning/en/14.md
+      - "15. Support Vector Machines": machine-learning/en/15.md
+      - "16. Experimental Design and Model Evaluation": machine-learning/en/16.md
+      - Appendix and references: machine-learning/en/appendix.md
   - Deep Reinforcement Learning:
       - English: deep-reinforcement-learning/en/0.md
       - فارسی: deep-reinforcement-learning/fa/0.md

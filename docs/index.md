@@ -1,5 +1,9 @@
 # Kurtash
 
+## Machine Learning
+
+[Read the 16 chapters in English](machine-learning/en/0.md)
+
 ## Grokking Deep Reinforcement Learning
 
 - [Read the English notes](deep-reinforcement-learning/en/0.md)
