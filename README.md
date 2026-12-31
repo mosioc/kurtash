@@ -6,12 +6,12 @@ Kurtaš (or kurtash) is an ancient Near Eastern term from the Achaemenid (Ancien
 
 ## Docs
 
-- Metaheuristic Algorithms ([English](docs/metaheuristic-algorithms/en/0.md) · [فارسی](docs/metaheuristic-algorithms/fa/0.md))
-
 [Browse the Kurtash documentation site](https://mosioc.github.io/kurtash/).
 
 - [AI Engineering](./docs/ai-engineering/README.md)
 - [Machine Learning (EN)](./docs/machine-learning/en/0.md)
+- [Metaheuristic Algorithms (EN)](./docs/metaheuristic-algorithms/en/0.md)
+- [Metaheuristic Algorithms (FA)](./docs/metaheuristic-algorithms/fa/0.md)
 - [Grokking Deep Reinforcement Learning (EN)](./docs/deep-reinforcement-learning/en/0.md)
 - [Grokking Deep Reinforcement Learning (FA)](./docs/deep-reinforcement-learning/fa/0.md)
 - [Grokking Deep Reinforcement Learning notebooks (original and annotated)](./docs/deep-reinforcement-learning/notebooks/README.md)
