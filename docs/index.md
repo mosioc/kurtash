@@ -10,6 +10,11 @@
 - [یادداشت‌های فارسی](deep-reinforcement-learning/fa/0.md){ lang=fa dir=rtl }
 - [Browse original and annotated Jupyter notebooks](deep-reinforcement-learning/notebooks/README.md)
 
+## Metaheuristic Algorithms
+
+- [English](metaheuristic-algorithms/en/0.md)
+- [فارسی](metaheuristic-algorithms/fa/0.md){ lang=fa dir=rtl }
+
 ## Library
 
 - [AI Engineering](ai-engineering/README.md)

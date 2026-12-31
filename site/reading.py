@@ -26,14 +26,15 @@ SAVED_IMAGE = re.compile(
 
 def on_page_markdown(markdown, *, page, config, files):
     path = PurePosixPath(page.file.src_uri)
-    if path.parent.parent != DRL or path.parent.name not in LANGUAGES:
+    course = path.parent.parent
+    if course not in (DRL, PurePosixPath("metaheuristic-algorithms")) or path.parent.name not in LANGUAGES:
         return None
 
     language = path.parent.name
     alternate = "en" if language == "fa" else "fa"
     page.meta["reading_language"] = language
     page.meta["reading_direction"] = LANGUAGES[language][1]
-    alternate_file = files.get_file_from_path(str(DRL / alternate / path.name))
+    alternate_file = files.get_file_from_path(str(course / alternate / path.name))
     if alternate_file is not None:
         name, direction = LANGUAGES[alternate]
         page.meta["translation"] = {

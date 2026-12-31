@@ -35,6 +35,9 @@ nav:
       - English: deep-reinforcement-learning/en/0.md
       - فارسی: deep-reinforcement-learning/fa/0.md
       - Notebooks: deep-reinforcement-learning/notebooks/README.md
+  - Metaheuristic Algorithms:
+      - English: metaheuristic-algorithms/en/0.md
+      - فارسی: metaheuristic-algorithms/fa/0.md
   - Library:
       - AI Engineering: ai-engineering/README.md
       - CLI Agent Coding: cli-agent-code/README.md
@@ -52,6 +55,8 @@ nav:
       - Attention Is All You Need: papers/attention-is-all-you-need/README.md
 
 not_in_nav: |
+  /metaheuristic-algorithms/en/*.md
+  /metaheuristic-algorithms/fa/*.md
   /deep-reinforcement-learning/en/*.md
   /deep-reinforcement-learning/fa/*.md
   /deep-reinforcement-learning/notebooks/**/*.ipynb
